@@ -158,58 +158,7 @@
         "availableLanguage": "Italian",
         "areaServed": "IT"
       },
-      "priceRange": "€€",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "6",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "review": [
-        {
-          "@type": "Review",
-          "author": {"@type": "Person", "name": "Marco T."},
-          "datePublished": "2026-03-15",
-          "reviewBody": "Da quando ho installato l'impianto in cucina non compro più una singola bottiglia. L'acqua ha un sapore completamente diverso: pulita, fresca, senza quel retrogusto di cloro.",
-          "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-        },
-        {
-          "@type": "Review",
-          "author": {"@type": "Person", "name": "Federica R."},
-          "datePublished": "2026-02-20",
-          "reviewBody": "Avevo qualche dubbio sul costo iniziale, ma dopo sei mesi ho fatto i conti: risparmio più di 80 euro al mese rispetto alle bottiglie. L'installazione è durata meno di mezza giornata.",
-          "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-        },
-        {
-          "@type": "Review",
-          "author": {"@type": "Person", "name": "Luca M."},
-          "datePublished": "2026-01-10",
-          "reviewBody": "Ho scelto la linea Thanta per il mio ristorante. I clienti adorano l'acqua frizzante servita direttamente dalla cucina, e il risparmio sulle forniture è notevole.",
-          "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-        },
-        {
-          "@type": "Review",
-          "author": {"@type": "Person", "name": "Giulia e Stefano"},
-          "datePublished": "2025-12-05",
-          "reviewBody": "In casa siamo in quattro e l'acqua finiva sempre al momento sbagliato. Da quando abbiamo il Frighost non ci pensiamo più: acqua fredda e frizzante sempre disponibile.",
-          "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-        },
-        {
-          "@type": "Review",
-          "author": {"@type": "Person", "name": "Andrea C."},
-          "datePublished": "2025-11-18",
-          "reviewBody": "Temevo fori nel marmo e lavori invasivi, invece in mezza giornata era tutto fatto. Zero danni, zero problemi. I miei figli ora preferiscono questa acqua a qualsiasi bottiglia.",
-          "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-        },
-        {
-          "@type": "Review",
-          "author": {"@type": "Person", "name": "Roberto e Anna"},
-          "datePublished": "2025-10-30",
-          "reviewBody": "Oltre al risparmio, sapere che non produciamo più 2.000 bottiglie di plastica all'anno è una soddisfazione enorme. Prodotto eccellente, azienda seria e davvero affidabile.",
-          "reviewRating": {"@type": "Rating", "ratingValue": "5", "bestRating": "5"}
-        }
-      ]
+      "priceRange": "€€"
     }
     </script>
     <script type="application/ld+json">
@@ -766,61 +715,104 @@
             #reviews-scroll::-webkit-scrollbar { display: none; }
             .review-card { scroll-snap-align: start; flex-shrink: 0; width: calc(33.333% - 1rem); }
             @media (max-width: 767px) { .review-card { width: 100%; } }
+            .rv-badge { display:inline-flex; align-items:center; gap:14px; background:#fff; border:1px solid #d2d2d7; border-radius:9999px; padding:10px 22px 10px 14px; box-shadow:0 4px 18px rgba(0,0,0,.06); text-decoration:none; color:#1d1d1f; transition:box-shadow .2s ease, transform .2s ease; }
+            .rv-badge:hover { box-shadow:0 8px 28px rgba(0,0,0,.10); transform:translateY(-1px); }
+            .rv-badge .g-ico { width:30px; height:30px; }
+            .rv-score { font-size:1.75rem; font-weight:700; line-height:1; }
+            .rv-badge-txt { display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; }
+            .rv-badge-txt small { font-size:.8rem; color:#6e6e73; }
+            .rv-stars { color:#fbbc04; letter-spacing:2px; font-size:1.05rem; line-height:1; }
+            .rv-card { background:#fff; border:1px solid #e5e5ea; border-radius:28px; padding:28px; display:flex; flex-direction:column; box-shadow:0 2px 12px rgba(0,0,0,.04); }
+            .rv-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+            .rv-top .g-ico { width:22px; height:22px; }
+            .rv-title { font-size:1.15rem; font-weight:600; color:#1d1d1f; margin:0 0 10px; line-height:1.35; }
+            .rv-body { margin:0 0 24px; flex-grow:1; color:#6e6e73; line-height:1.65; }
+            .rv-author { display:flex; align-items:center; gap:12px; padding-top:18px; border-top:1px solid #f0f0f3; }
+            .rv-avatar { width:40px; height:40px; border-radius:50%; color:#fff; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+            .rv-name { display:block; font-weight:600; color:#1d1d1f; }
+            .rv-meta { display:block; font-size:.85rem; color:#6e6e73; }
+            .rv-cta { margin-top:2.5rem; text-align:center; }
+            .rv-cta p { color:#6e6e73; margin:0 0 14px; }
+            .rv-cta-btn { display:inline-flex; align-items:center; gap:8px; border:2.5px solid #2596be; color:#2596be; background:#fff; padding:12px 30px; border-radius:9999px; font-weight:700; text-decoration:none; transition:background .2s ease, color .2s ease; }
+            .rv-cta-btn:hover { background:#2596be; color:#fff; }
         </style>
         <div class="max-w-6xl mx-auto">
             <h2 class="text-4xl md:text-5xl font-semibold text-center mb-4 text-ink">Dicono di noi</h2>
-            <p class="text-center text-xl text-sub mb-14 max-w-2xl mx-auto leading-relaxed">Le esperienze di chi ha già scelto un sistema Green Water Italia.</p>
+            <p class="text-center text-xl text-sub mb-8 max-w-2xl mx-auto leading-relaxed">Recensioni reali dei nostri clienti, pubblicate su Google.</p>
+
+            <div class="text-center mb-12">
+                <a class="rv-badge" href="https://www.google.com/maps/search/?api=1&amp;query=Green+Water+Italia%2C+Via+Guglielmo+Marconi+7%2C+20024+Garbagnate+Milanese+MI" target="_blank" rel="noopener" aria-label="Valutazione 5,0 su 5 su Google: leggi tutte le recensioni">
+                    <svg class="g-ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+                    <span class="rv-score">5,0</span>
+                    <span class="rv-badge-txt"><span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span><small>Vedi tutte su Google →</small></span>
+                </a>
+            </div>
 
             <div class="relative px-7">
                 <div id="reviews-scroll" class="flex gap-6 overflow-x-auto pb-2" style="scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;">
 
-                    <div class="review-card bg-surface rounded-[28px] p-8 flex flex-col">
-                        <div class="text-brand text-xl mb-4 tracking-wide">★★★★★</div>
-                        <p class="text-sub leading-relaxed mb-6 flex-grow">"Da quando ho installato l'impianto in cucina non compro più una singola bottiglia. L'acqua ha un sapore completamente diverso: pulita, fresca, senza quel retrogusto di cloro. E smettere di trascinare casse dal supermercato è una vera liberazione."</p>
-                        <div><p class="font-semibold text-ink">Marco T.</p><p class="text-sm text-sub">Milano</p></div>
-                    </div>
+                    <article class="review-card rv-card">
+                        <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span><svg class="g-ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div>
+                        <h3 class="rv-title">Non ne possiamo più fare a meno</h3>
+                        <blockquote class="rv-body">
+                            <p>“Premessa: siamo una coppia sofisticata a livello di acqua, litri e litri di acqua San Bernardo, e la nostra casa era immersa di bottiglie 😂 Ho installato il depuratore a giugno, da allora non ne possiamo più fare a meno! La professionalità del Sig. Rocco nel guidarci e consigliarci di installare il depuratore di acqua fredda, temperatura ambiente e frizzante ci ha convinti e ne siamo totalmente soddisfatti! Prodotto validissimo!”</p>
+                        </blockquote>
+                        <footer class="rv-author">
+                            <span class="rv-avatar" style="background:#7cb342" aria-hidden="true">C</span>
+                            <span><span class="rv-name">Chiara G.</span><span class="rv-meta">Recensione Google · settembre 2026</span></span>
+                        </footer>
+                    </article>
 
-                    <div class="review-card bg-surface rounded-[28px] p-8 flex flex-col">
-                        <div class="text-brand text-xl mb-4 tracking-wide">★★★★★</div>
-                        <p class="text-sub leading-relaxed mb-6 flex-grow">"Avevo qualche dubbio sul costo iniziale, ma dopo sei mesi ho fatto i conti: risparmio più di 80 euro al mese rispetto alle bottiglie. L'installazione è durata meno di mezza giornata e il team è stato gentilissimo e professionale."</p>
-                        <div><p class="font-semibold text-ink">Federica R.</p><p class="text-sm text-sub">Saronno</p></div>
-                    </div>
-
-                    <div class="review-card bg-surface rounded-[28px] p-8 flex flex-col">
-                        <div class="text-brand text-xl mb-4 tracking-wide">★★★★★</div>
-                        <p class="text-sub leading-relaxed mb-6 flex-grow">"Ho scelto la linea Thanta per il mio ristorante. I clienti adorano l'acqua frizzante servita direttamente dalla cucina, e il risparmio sulle forniture è notevole. Uno degli investimenti migliori che abbia mai fatto per il locale."</p>
-                        <div><p class="font-semibold text-ink">Luca M.</p><p class="text-sm text-sub">Monza</p></div>
-                    </div>
-
-                    <div class="review-card bg-surface rounded-[28px] p-8 flex flex-col">
-                        <div class="text-brand text-xl mb-4 tracking-wide">★★★★★</div>
-                        <p class="text-sub leading-relaxed mb-6 flex-grow">"In casa siamo in quattro e l'acqua finiva sempre al momento sbagliato. Da quando abbiamo il Frighost non ci pensiamo più: acqua fredda e frizzante sempre disponibile, nascosta sotto lo zoccolo. Il piano cucina è rimasto intatto."</p>
-                        <div><p class="font-semibold text-ink">Giulia e Stefano</p><p class="text-sm text-sub">Garbagnate Milanese</p></div>
-                    </div>
-
-                    <div class="review-card bg-surface rounded-[28px] p-8 flex flex-col">
-                        <div class="text-brand text-xl mb-4 tracking-wide">★★★★★</div>
-                        <p class="text-sub leading-relaxed mb-6 flex-grow">"Temevo fori nel marmo e lavori invasivi, invece in mezza giornata era tutto fatto. Zero danni, zero problemi. Il tecnico è stato preciso e ha spiegato tutto con calma. I miei figli ora preferiscono questa acqua a qualsiasi bottiglia."</p>
-                        <div><p class="font-semibold text-ink">Andrea C.</p><p class="text-sm text-sub">Busto Arsizio</p></div>
-                    </div>
-
-                    <div class="review-card bg-surface rounded-[28px] p-8 flex flex-col">
-                        <div class="text-brand text-xl mb-4 tracking-wide">★★★★★</div>
-                        <p class="text-sub leading-relaxed mb-6 flex-grow">"Oltre al risparmio, sapere che non produciamo più 2.000 bottiglie di plastica all'anno è una soddisfazione enorme. I nostri figli ci ringraziano per questa scelta. Prodotto eccellente, azienda seria e davvero affidabile."</p>
-                        <div><p class="font-semibold text-ink">Roberto e Anna</p><p class="text-sm text-sub">Varese</p></div>
-                    </div>
+                    <article class="review-card rv-card">
+                        <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span><svg class="g-ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div>
+                        <h3 class="rv-title">Servizio puntuale e cordiale</h3>
+                        <blockquote class="rv-body">
+                            <p>“Ottimo servizio, cordiali e puntuali. L'apparecchiatura è eccezionale.”</p>
+                        </blockquote>
+                        <footer class="rv-author">
+                            <span class="rv-avatar" style="background:#5c6bc0" aria-hidden="true">L</span>
+                            <span><span class="rv-name">Lilia B.</span><span class="rv-meta">Recensione Google · novembre 2026</span></span>
+                        </footer>
+                    </article>
+                    <article class="review-card rv-card">
+                        <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span><svg class="g-ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div>
+                        <h3 class="rv-title">Acqua buona come la volevo</h3>
+                        <blockquote class="rv-body">
+                            <p>“Me l'hanno installata 2 settimane fa e mi sono trovata molto bene! Buona come la volevo io! La consiglio.”</p>
+                        </blockquote>
+                        <footer class="rv-author">
+                            <span class="rv-avatar" style="background:#00897b" aria-hidden="true">M</span>
+                            <span><span class="rv-name">Monica I.</span><span class="rv-meta">Recensione Google · novembre 2026</span></span>
+                        </footer>
+                    </article>
+                    <article class="review-card rv-card">
+                        <div class="rv-top"><span class="rv-stars" role="img" aria-label="5 stelle su 5">★★★★★</span><svg class="g-ico" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></div>
+                        <h3 class="rv-title">Un'eccellenza nel settore</h3>
+                        <blockquote class="rv-body">
+                            <p>“Ottimo servizio e ottimo lavoro, un'eccellenza nel settore.”</p>
+                        </blockquote>
+                        <footer class="rv-author">
+                            <span class="rv-avatar" style="background:#1e88e5" aria-hidden="true">G</span>
+                            <span><span class="rv-name">Gledi K.</span><span class="rv-meta">Recensione Google · novembre 2026</span></span>
+                        </footer>
+                    </article>
 
                 </div>
 
-                <button id="review-prev" class="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors z-10">
+                <button id="review-prev" type="button" aria-label="Recensione precedente" class="absolute left-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors z-10">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                 </button>
-                <button id="review-next" class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors z-10">
+                <button id="review-next" type="button" aria-label="Recensione successiva" class="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-md flex items-center justify-center text-ink hover:bg-brand hover:text-white transition-colors z-10">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                 </button>
             </div>
 
             <div id="review-dots" class="flex justify-center items-center gap-2 mt-8"></div>
+
+            <div class="rv-cta">
+                <p>Sei già nostro cliente? Raccontaci com'è andata.</p>
+                <a class="rv-cta-btn" href="https://g.page/r/CfoXxFJuoMa_EAE/review" target="_blank" rel="noopener">★ Lascia una recensione su Google</a>
+            </div>
         </div>
 
         <script>
@@ -833,6 +825,8 @@
 
             cards.forEach(function(_, i) {
                 var dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', 'Vai alla recensione ' + (i + 1));
                 dot.style.cssText = 'height:8px;border-radius:999px;background:' + (i === 0 ? '#2596be' : '#d2d2d7') + ';width:' + (i === 0 ? '20px' : '8px') + ';border:none;cursor:pointer;transition:all 0.3s ease;padding:0;';
                 dot.addEventListener('click', function() { resetTimer(); goTo(i); });
                 dotsContainer.appendChild(dot);
