@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <script src="/consenso.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Depuratori Acqua a Milano per Casa e Ufficio | Green Water</title>
     <meta name="description" content="Depuratori a osmosi inversa e microfiltrazione: acqua pura, fredda e frizzante dal rubinetto. Casa, ufficio e HoReCa a Milano, Varese, Como e Lecco.">
@@ -24,7 +25,7 @@
     <meta name="theme-color" content="#2596be">
     <link rel="manifest" href="/manifest.json">
     <link rel="alternate" type="application/rss+xml" title="Green Water Italia — Blog" href="/blog/feed.xml">
-    <link rel="stylesheet" href="/dist/styles.css?v=20261026b">
+    <link rel="stylesheet" href="/dist/styles.css?v=20261214">
     <style>
         html {
             scroll-behavior: smooth;
@@ -1265,19 +1266,6 @@
         </div>
     </div>
 </footer>
-    <!-- Cookie Consent Banner -->
-    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[100] bg-ink border-t border-white/10 shadow-2xl px-6 py-5" style="display:none">
-        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-5">
-            <p class="flex-1 text-sm text-white/70 leading-relaxed">
-                Utilizziamo <strong class="text-white">cookie analitici</strong> (Google Analytics) per migliorare l'esperienza sul sito. Puoi accettarli o continuare solo con i cookie tecnici necessari. Leggi la nostra <a href="cookie.html" class="text-brand underline">Cookie Policy</a> e la <a href="privacy.html" class="text-brand underline">Privacy Policy</a>.
-            </p>
-            <div class="flex gap-3 shrink-0">
-                <button id="cookie-reject" class="px-5 py-2.5 rounded-full border border-white/30 text-sm font-medium text-white/70 hover:border-white hover:text-white transition-colors">Solo necessari</button>
-                <button id="cookie-accept" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors">Accetta tutti</button>
-            </div>
-        </div>
-    </div>
-
     <!-- Pulsante WhatsApp flottante -->
     <a href="https://wa.me/393204478319?text=Ciao%2C%20vorrei%20informazioni%20su%20un%20impianto%20per%20casa%2Fufficio" target="_blank" rel="noopener noreferrer" aria-label="Contattaci su WhatsApp" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] text-white pl-4 pr-5 py-3 rounded-full shadow-xl hover:bg-[#128C7E] transition-all duration-300 hover:scale-105 group">
         <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -1393,53 +1381,6 @@
             sub.classList.toggle('hidden');
             arrow.classList.toggle('rotate-180');
         });
-    </script>
-    <script>
-        function setCookie(name, value, days) {
-            var d = new Date();
-            d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
-            document.cookie = name + '=' + value + '; expires=' + d.toUTCString() + '; path=/; SameSite=Lax';
-        }
-        function getCookie(name) {
-            var v = '; ' + document.cookie;
-            var parts = v.split('; ' + name + '=');
-            if (parts.length === 2) return parts.pop().split(';').shift();
-            return null;
-        }
-        function loadGA() {
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EQSCT1RWG4';
-            document.head.appendChild(s);
-            s.onload = function() {
-                window.dataLayer = window.dataLayer || [];
-                window.gtag = function(){dataLayer.push(arguments);};
-                window.gtag('js', new Date());
-                window.gtag('config', 'G-EQSCT1RWG4');
-            };
-        }
-        function mostraBannerCookie() {
-            setCookie('gwi_consent', '', -1);
-            document.getElementById('cookie-banner').style.display = 'block';
-            window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
-        }
-        (function() {
-            var consent = getCookie('gwi_consent');
-            if (consent === 'accepted') {
-                loadGA();
-            } else if (!consent) {
-                document.getElementById('cookie-banner').style.display = 'block';
-            }
-            document.getElementById('cookie-accept').addEventListener('click', function() {
-                setCookie('gwi_consent', 'accepted', 365);
-                document.getElementById('cookie-banner').style.display = 'none';
-                loadGA();
-            });
-            document.getElementById('cookie-reject').addEventListener('click', function() {
-                setCookie('gwi_consent', 'rejected', 365);
-                document.getElementById('cookie-banner').style.display = 'none';
-            });
-        })();
     </script>
     <script>
     (function(){

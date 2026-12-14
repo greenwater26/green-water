@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head><meta charset="UTF-8"><title>Test consenso</title></head>
+<body>
+<pre id="risultati"></pre>
+<div data-barra-mobile></div>
+<script>
+// Non scaricare davvero gtag.js da Google durante i test: lo registriamo e basta.
+window.__gtagJs = [];
+var appendOriginale = document.head.appendChild.bind(document.head);
+document.head.appendChild = function (el) {
+  if (el.tagName === 'SCRIPT' && /googletagmanager/.test(el.src)) { window.__gtagJs.push(el.src); return el; }
+  return appendOriginale(el);
+};
+
+function cookie(nome, valore) {
+  document.cookie = nome + '=' + (valore || '') + '; path=/' + (valore ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT');
+}
+function leggi(nome) {
+  var p = ('; ' + document.cookie).split('; ' + nome + '=');
+  return p.length === 2 ? p.pop().split(';').shift() : null;
+}
+// Ricarica consenso.js da zero con i cookie indicati.
+var giro = 0;
+function carica(cookies, poi) {
+  cookie('gwi_consent'); cookie('gwi_consent_v2');
+  Object.keys(cookies).forEach(function (k) { cookie(k, cookies[k]); });
+  delete window.gtag; delete window.mostraBannerCookie;
+  window.dataLayer = [];
+  window.__gtagJs = [];
+  var b = document.getElementById('cookie-banner'); if (b) b.remove();
+  var s = document.createElement('script');
+  s.src = '/consenso.js?' + (++giro);
+  s.onload = poi;
+  appendOriginale(s);
+}
+function comandi(tipo) {
+  return window.dataLayer.filter(function (a) { return a[0] === tipo; });
+}
+function banner() { return document.getElementById('cookie-banner'); }
+function visibile() { return banner() && banner().style.display === 'block'; }
+
+var righe = [];
+function ok(n, c, m) { righe.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ': ' + (m || ''))); }
+function fine() {
+  cookie('gwi_consent'); cookie('gwi_consent_v2');
+  righe.push('FINE');
+  document.getElementById('risultati').textContent = righe.join('\n');
+}
+
+var passi = [
+  function (prossimo) {
+    carica({}, function () {
+      var c = comandi('consent');
+      ok('default negato per primo', window.dataLayer[0][0] === 'consent' && window.dataLayer[0][1] === 'default');
+      var d = c[0][2];
+      ok('default: tutti e 4 negati', d.ad_storage === 'denied' && d.ad_user_data === 'denied' && d.ad_personalization === 'denied' && d.analytics_storage === 'denied', JSON.stringify(d));
+      ok('nuovo utente: banner visibile', visibile());
+      ok('nuovo utente: niente gtag.js', window.__gtagJs.length === 0);
+      ok('nuovo utente: niente config', comandi('config').length === 0);
+      ok('banner sopra barra mobile', banner().classList.contains('mb-16') && banner().classList.contains('md:mb-0'));
+      ok('link cookie e privacy', !!banner().querySelector('a[href="/cookie.html"]') && !!banner().querySelector('a[href="/privacy.html"]'));
+      banner().querySelector('[data-consenso="tutti"]').click();
+      var u = comandi('consent')[1];
+      ok('accetta: update', u && u[1] === 'update');
+      ok('accetta: analisi e ads concessi', u && u[2].analytics_storage === 'granted' && u[2].ad_storage === 'granted' && u[2].ad_user_data === 'granted', JSON.stringify(u));
+      ok('accetta: niente personalizzazione', u && u[2].ad_personalization === 'denied');
+      ok('accetta: gtag.js caricato una volta', window.__gtagJs.length === 1 && /id=G-EQSCT1RWG4/.test(window.__gtagJs[0]), window.__gtagJs.join());
+      ok('accetta: config GA', comandi('config').length === 1);
+      ok('accetta: cookie salvato', leggi('gwi_consent_v2') === 'tutti');
+      ok('accetta: banner nascosto', !visibile());
+      window.mostraBannerCookie();
+      ok('gestisci preferenze riapre', visibile());
+      banner().querySelector('[data-consenso="necessari"]').click();
+      var n = comandi('consent')[2];
+      ok('ripensamento: consenso revocato', n && n[2].analytics_storage === 'denied' && n[2].ad_storage === 'denied');
+      ok('ripensamento: cookie aggiornato', leggi('gwi_consent_v2') === 'necessari');
+      prossimo();
+    });
+  },
+  function (prossimo) {
+    carica({ gwi_consent_v2: 'tutti' }, function () {
+      ok('già accettato: niente banner', !visibile());
+      ok('già accettato: gtag.js caricato', window.__gtagJs.length === 1);
+      ok('già accettato: update prima di config', window.dataLayer.findIndex(function (a) { return a[0] === 'consent' && a[1] === 'update'; }) < window.dataLayer.findIndex(function (a) { return a[0] === 'config'; }));
+      prossimo();
+    });
+  },
+  function (prossimo) {
+    carica({ gwi_consent_v2: 'necessari' }, function () {
+      ok('già rifiutato: niente banner', !visibile());
+      ok('già rifiutato: niente gtag.js', window.__gtagJs.length === 0);
+      prossimo();
+    });
+  },
+  function (prossimo) {
+    carica({ gwi_consent: 'accepted' }, function () {
+      ok('vecchio accettato: richiede di nuovo', visibile());
+      ok('vecchio accettato: niente gtag.js', window.__gtagJs.length === 0);
+      ok('vecchio cookie cancellato', leggi('gwi_consent') === null);
+      prossimo();
+    });
+  },
+  function (prossimo) {
+    carica({ gwi_consent: 'rejected' }, function () {
+      ok('vecchio rifiutato: rispettato', !visibile() && window.__gtagJs.length === 0);
+      ok('vecchio rifiutato: migrato', leggi('gwi_consent_v2') === 'necessari');
+      prossimo();
+    });
+  }
+];
+(function esegui(i) { if (i < passi.length) passi[i](function () { esegui(i + 1); }); else fine(); })(0);
+</script>
+</body>
+</html>

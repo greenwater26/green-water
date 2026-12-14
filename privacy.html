@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
+    <script src="/consenso.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy – Green Water Italia</title>
     <meta name="description" content="Informativa sulla privacy di Green Water Italia. Scopri quali dati raccogliamo, come li utilizziamo e i tuoi diritti ai sensi del GDPR.">
@@ -12,7 +13,7 @@
     <link rel="preload" as="image" href="/logo.webp" fetchpriority="high">
     <meta name="theme-color" content="#2596be">
     <link rel="manifest" href="/manifest.json">
-    <link rel="stylesheet" href="/dist/styles.css?v=20261026b">
+    <link rel="stylesheet" href="/dist/styles.css?v=20261214">
     <style>
         html { -webkit-font-smoothing: antialiased; }
         body { letter-spacing: -0.01em; }
@@ -40,7 +41,7 @@
 
     <main id="main-content" class="max-w-3xl mx-auto px-6 py-10 md:py-16">
         <h1 class="text-3xl md:text-4xl font-semibold mb-2 text-ink">Privacy Policy</h1>
-        <p class="text-sub mb-8 md:mb-12">Ultimo aggiornamento: giugno 2026</p>
+        <p class="text-sub mb-8 md:mb-12">Ultimo aggiornamento: dicembre 2026</p>
 
         <div class="space-y-8 md:space-y-12 text-sub leading-relaxed">
 
@@ -80,11 +81,19 @@
                     <p><strong class="text-ink">Base giuridica:</strong> consenso dell'interessato (Art. 6, par. 1, lett. a del GDPR).</p>
                     <p><strong class="text-ink">Periodo di conservazione:</strong> 26 mesi (impostazione predefinita di Google Analytics).</p>
                 </div>
+
+                <h3 class="font-semibold text-ink mb-2 mt-8">2c. Misurazione degli annunci (Google Ads)</h3>
+                <p>Solo previo tuo esplicito consenso, se arrivi sul sito da un nostro annuncio su Google, Google Ads (Google Ireland Ltd / Google LLC) registra il clic sull'annuncio e le azioni che compi sul sito, come l'invio del modulo di contatto, il clic su WhatsApp o sul numero di telefono. Riceviamo solo dati aggregati: quanti contatti sono arrivati dagli annunci. Non usiamo questi dati per mostrarti pubblicità personalizzata.</p>
+                <div class="mt-4 space-y-2 text-sm">
+                    <p><strong class="text-ink">Finalità:</strong> misurare l'efficacia delle campagne pubblicitarie.</p>
+                    <p><strong class="text-ink">Base giuridica:</strong> consenso dell'interessato (Art. 6, par. 1, lett. a del GDPR), revocabile in qualsiasi momento da "Gestisci preferenze cookie".</p>
+                    <p><strong class="text-ink">Periodo di conservazione:</strong> i cookie di misurazione durano 90 giorni (vedi la <a href="/cookie.html" class="text-brand underline">Cookie Policy</a>).</p>
+                </div>
             </section>
 
             <section>
                 <h2 class="text-xl font-semibold text-ink mb-4">3. Destinatari e trasferimento dei dati</h2>
-                <p>I dati inseriti nel modulo di contatto vengono trasmessi tramite il servizio <strong class="text-ink">Formspree</strong> (Formspree Inc., USA), che li elabora per consegnarceli via e-mail. I dati analitici vengono trasmessi a <strong class="text-ink">Google LLC</strong> (USA) tramite Google Analytics.</p>
+                <p>I dati inseriti nel modulo di contatto vengono trasmessi tramite il servizio <strong class="text-ink">Formspree</strong> (Formspree Inc., USA), che li elabora per consegnarceli via e-mail. I dati analitici e di misurazione degli annunci vengono trasmessi a <strong class="text-ink">Google</strong> (Google Ireland Ltd e Google LLC, USA) tramite Google Analytics e Google Ads.</p>
                 <p class="mt-3">Entrambi i trasferimenti verso gli USA avvengono con garanzie adeguate ai sensi dell'Art. 46 del GDPR (Clausole Contrattuali Standard). I dati non vengono venduti né ceduti a terzi per finalità di marketing o profilazione.</p>
             </section>
 
@@ -221,19 +230,6 @@
         </div>
     </div>
 </footer>
-<!-- Cookie Consent Banner -->
-<div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-[100] bg-ink border-t border-white/10 shadow-2xl px-6 py-5" style="display:none">
-    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-5">
-        <p class="flex-1 text-sm text-white/70 leading-relaxed">
-            Utilizziamo <strong class="text-white">cookie analitici</strong> (Google Analytics) per migliorare l'esperienza sul sito. Puoi accettarli o continuare solo con i cookie tecnici necessari. Leggi la nostra <a href="/cookie.html" class="text-brand underline">Cookie Policy</a> e la <a href="/privacy.html" class="text-brand underline">Privacy Policy</a>.
-        </p>
-        <div class="flex gap-3 shrink-0">
-            <button id="cookie-reject" class="px-5 py-2.5 rounded-full border border-white/30 text-sm font-medium text-white/70 hover:border-white hover:text-white transition-colors">Solo necessari</button>
-            <button id="cookie-accept" class="px-5 py-2.5 rounded-full bg-brand text-white text-sm font-medium hover:bg-brand-dark transition-colors">Accetta tutti</button>
-        </div>
-    </div>
-</div>
-
 <!-- Pulsante WhatsApp flottante -->
 <a href="https://wa.me/393204478319?text=Ciao%2C%20vorrei%20informazioni%20su%20un%20impianto%20per%20casa%2Fufficio" target="_blank" rel="noopener noreferrer" aria-label="Contattaci su WhatsApp" class="fixed bottom-6 right-6 z-50 flex items-center gap-3 bg-[#25D366] text-white pl-4 pr-5 py-3 rounded-full shadow-xl hover:bg-[#128C7E] transition-all duration-300 hover:scale-105 group">
     <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -242,53 +238,6 @@
     <span class="text-sm font-semibold">Scrivici su WhatsApp</span>
 </a>
 
-<script>
-    function setCookie(name, value, days) {
-        var d = new Date();
-        d.setTime(d.getTime() + days * 24 * 60 * 60 * 1000);
-        document.cookie = name + '=' + value + '; expires=' + d.toUTCString() + '; path=/; SameSite=Lax';
-    }
-    function getCookie(name) {
-        var v = '; ' + document.cookie;
-        var parts = v.split('; ' + name + '=');
-        if (parts.length === 2) return parts.pop().split(';').shift();
-        return null;
-    }
-    function loadGA() {
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-EQSCT1RWG4';
-        document.head.appendChild(s);
-        s.onload = function() {
-            window.dataLayer = window.dataLayer || [];
-            window.gtag = function(){dataLayer.push(arguments);};
-            window.gtag('js', new Date());
-            window.gtag('config', 'G-EQSCT1RWG4');
-        };
-    }
-    function mostraBannerCookie() {
-        setCookie('gwi_consent', '', -1);
-        document.getElementById('cookie-banner').style.display = 'block';
-        window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
-    }
-    (function() {
-        var consent = getCookie('gwi_consent');
-        if (consent === 'accepted') {
-            loadGA();
-        } else if (!consent) {
-            document.getElementById('cookie-banner').style.display = 'block';
-        }
-        document.getElementById('cookie-accept').addEventListener('click', function() {
-            setCookie('gwi_consent', 'accepted', 365);
-            document.getElementById('cookie-banner').style.display = 'none';
-            loadGA();
-        });
-        document.getElementById('cookie-reject').addEventListener('click', function() {
-            setCookie('gwi_consent', 'rejected', 365);
-            document.getElementById('cookie-banner').style.display = 'none';
-        });
-    })();
-</script>
 
     <script>
     (function() {
