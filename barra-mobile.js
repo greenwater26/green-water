@@ -60,11 +60,11 @@
     document.body.appendChild(barra);
     document.body.classList.add('pb-16', 'md:pb-0');
 
-    // Su smartphone la barra sostituisce la bolla WhatsApp, che resta su desktop.
+    // Su smartphone la bolla WhatsApp sta sopra la barra; su desktop in basso.
     var bolla = document.querySelector('a[aria-label="Contattaci su WhatsApp"]');
     if (bolla) {
-      bolla.classList.remove('flex');
-      bolla.classList.add('hidden', 'md:flex');
+      bolla.classList.remove('bottom-6');
+      bolla.classList.add('bottom-20', 'md:bottom-6');
     }
 
     // Anche il banner cookie è fixed bottom-0: senza margine si sovrapporrebbe

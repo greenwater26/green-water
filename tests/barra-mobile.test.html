@@ -31,7 +31,7 @@ window.addEventListener('load', function () {
   ok('preventivo verso sezione della pagina', pr && pr.getAttribute('href') === '#contatti', pr && pr.getAttribute('href'));
   ok('padding body', document.body.classList.contains('pb-16') && document.body.classList.contains('md:pb-0'));
   var bolla = document.querySelector('a[aria-label="Contattaci su WhatsApp"]');
-  ok('bolla solo desktop', bolla.classList.contains('hidden') && bolla.classList.contains('md:flex') && !bolla.classList.contains('flex'));
+  ok('bolla sempre visibile, sopra la barra', bolla.classList.contains('flex') && !bolla.classList.contains('hidden') && bolla.classList.contains('bottom-20') && bolla.classList.contains('md:bottom-6') && !bolla.classList.contains('bottom-6'));
   window.__eventi = [];
   wa.click(); tel.click(); pr.click();
   var nomi = window.__eventi.map(function (e) { return e[1] + ':' + e[2].posizione; }).join(',');
